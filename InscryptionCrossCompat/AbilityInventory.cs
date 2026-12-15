@@ -164,7 +164,7 @@ namespace InscryptionCrossCompat
                     $"links={group.Count()}");
             }
 
-            foreach (var card in cards.Where(c => GetCardSource(c) == "LFTD"))
+            foreach (var card in cards.Where(c => GetCardSource(c) == ModIdentifiers.LftdPrefix))
             {
                 foreach (var abilityId in card.Abilities.Distinct())
                 {
@@ -175,7 +175,7 @@ namespace InscryptionCrossCompat
                         ? "<base game>"
                         : ability.ModGUID;
 
-                    if (owner == "<base game>" || owner == "LFTD")
+                    if (owner == "<base game>" || owner == ModIdentifiers.LftdPrefix)
                         continue;
 
                     string abilityName = ability.Info?.rulebookName;
@@ -238,18 +238,18 @@ namespace InscryptionCrossCompat
             string tag = card.GetModTag();
             string prefix = card.GetModPrefix();
 
-            return tag == "nevernamedscustominscryptioncards"
-                || tag == "nevernamed.inscryption.sigils"
-                || (tag == "MADH.inscryption.JSONLoader"
-                    && (prefix == "LFTD" || prefix == "liirectsFE"));
+            return tag == ModIdentifiers.BestiaryGuid
+                || tag == ModIdentifiers.SigilariumGuid
+                || (tag == ModIdentifiers.JsonLoaderGuid
+                    && (prefix == ModIdentifiers.LftdPrefix || prefix == ModIdentifiers.SomeFelinesPrefix));
         }
 
         private static bool IsTargetAbilityOwner(string owner)
         {
-            return owner == "nevernamed.inscryption.sigils"
-                || owner == "LFTD"
+            return owner == ModIdentifiers.SigilariumGuid
+                || owner == ModIdentifiers.LftdPrefix
                 || owner.StartsWith(
-                    "liirectsFE.sigil.",
+                    ModIdentifiers.SomeFelinesPrefix + ".sigil.",
                     StringComparison.Ordinal);
         }
 
@@ -258,18 +258,18 @@ namespace InscryptionCrossCompat
             string tag = card.GetModTag();
             string prefix = card.GetModPrefix();
 
-            if (tag == "nevernamedscustominscryptioncards")
+            if (tag == ModIdentifiers.BestiaryGuid)
                 return "Bestiary";
 
-            if (tag == "nevernamed.inscryption.sigils")
+            if (tag == ModIdentifiers.SigilariumGuid)
                 return "Sigilarium";
 
-            if (tag == "MADH.inscryption.JSONLoader")
+            if (tag == ModIdentifiers.JsonLoaderGuid)
             {
-                if (prefix == "LFTD")
-                    return "LFTD";
+                if (prefix == ModIdentifiers.LftdPrefix)
+                    return ModIdentifiers.LftdPrefix;
 
-                if (prefix == "liirectsFE")
+                if (prefix == ModIdentifiers.SomeFelinesPrefix)
                     return "Some Felines";
 
                 return $"JSONLoader/{prefix ?? "<none>"}";
@@ -281,12 +281,12 @@ namespace InscryptionCrossCompat
         internal static void ApplyDisplayNameOverrides()
         {
             RenameAbility(
-                "extraVoid.inscryption.voidSigils",
+                ModIdentifiers.ExtraVoidGuid,
                 "Giant",
                 "Lunker");
 
             RenameAbility(
-                "extraVoid.inscryption.voidSigils",
+                ModIdentifiers.ExtraVoidGuid,
                 "Burning",
                 "Burning Spirit");
         }

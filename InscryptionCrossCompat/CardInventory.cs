@@ -15,10 +15,10 @@ namespace InscryptionCrossCompat
             Plugin.Log.LogInfo($"Total registered cards: {cards.Count}");
             Plugin.Log.LogInfo($"Base game card count: {CardManager.BaseGameCards.Count}");
 
-            Plugin.Log.LogInfo($"Contains LFTD Goose: {cards.Any(card => card.name == "LFTD_Goose")}");
-            Plugin.Log.LogInfo($"Contains Cactus Cat: {cards.Any(card => card.name == "liirectsFE_Cactus_Cat")}");
-            LogCardMetadata(cards, "LFTD_Goose");
-            LogCardMetadata(cards, "liirectsFE_Cactus_Cat");
+            Plugin.Log.LogInfo($"Contains LFTD Goose: {cards.Any(card => card.name == ModIdentifiers.LftdPrefix + "_Goose")}");
+            Plugin.Log.LogInfo($"Contains Cactus Cat: {cards.Any(card => card.name == ModIdentifiers.SomeFelinesPrefix + "_Cactus_Cat")}");
+            LogCardMetadata(cards, ModIdentifiers.LftdPrefix + "_Goose");
+            LogCardMetadata(cards, ModIdentifiers.SomeFelinesPrefix + "_Cactus_Cat");
 
             LogFullInventory(cards);
         }

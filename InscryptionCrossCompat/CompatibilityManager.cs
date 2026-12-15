@@ -10,20 +10,21 @@ namespace InscryptionCrossCompat
 
             TribeInventory.ConfigureCanonicalTribes();
 
-            CardInventory.LogSummary();
-            TribeInventory.LogSummary();
-            AbilityInventory.LogUsageMatrix();
+            //CardInventory.LogSummary();
+            //TribeInventory.LogSummary();
+            //AbilityInventory.LogSummary();
+            //AbilityInventory.LogUsageMatrix();
         }
 
         private static void DetectMods()
         {
-            bool sigilarium = ModDetector.IsLoaded("nevernamed.inscryption.sigils");
-            bool bestiary = ModDetector.IsLoaded("nevernamedscustominscryptioncards");
-            bool bundleOfTotems = ModDetector.IsLoaded("Lily.BOT");
-            bool jsonLoader = ModDetector.IsLoaded("MADH.inscryption.JSONLoader");
+            bool sigilarium = ModDetector.IsLoaded(ModIdentifiers.SigilariumGuid);
+            bool bestiary = ModDetector.IsLoaded(ModIdentifiers.BestiaryGuid);
+            bool bundleOfTotems = ModDetector.IsLoaded(ModIdentifiers.BundleOfTotemsGuid);
+            bool jsonLoader = ModDetector.IsLoaded(ModIdentifiers.JsonLoaderGuid);
             // Use these as flag cards for JSONLoader mods to tell if they exist
-            bool lftd = ModDetector.IsCardLoaded("LFTD_Goose");
-            bool someFelines = ModDetector.IsCardLoaded("liirectsFE_Cactus_Cat");
+            bool lftd = ModDetector.IsCardLoaded(ModIdentifiers.LftdPrefix + "_Goose");
+            bool someFelines = ModDetector.IsCardLoaded(ModIdentifiers.SomeFelinesPrefix + "_Cactus_Cat");
 
 
             Plugin.Log.LogInfo($"Bundle of Totems detected: {bundleOfTotems}");
