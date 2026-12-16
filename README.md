@@ -32,7 +32,7 @@ The following mods provide optional content that Cross-Compat can recognize and 
 
 - **[Nevernamed's Sigilarium](https://thunderstore.io/c/inscryption/p/Nevernamed/Nevernameds_Sigilarium/)**
 	- Provides the Crustacean tribe to compatible Legends From the Darkness and ReScribed cards.
-	- When Bundle of Totems is also installed, unifies their separate Rodent tribes into a single functional tribe.
+	- When Bundle of Totems is installed, unifies their separate Rodent tribes into a single functional tribe.
 		- 27 rodents can have their tribe unified
 
 - **[Legends From the Darkness](https://thunderstore.io/c/inscryption/p/Inscryption_LFTD/Legends_From_The_Darkness/)**
