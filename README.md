@@ -1,6 +1,6 @@
 # Inscryption Cross-Compat
 
-Inscryption Cross-Compat provides compatibility fixes and content adjustments for a selection of Inscryption mods. 
+Inscryption Cross-Compat provides compatibility fixes and content adjustments across several other Inscryption mods. 
 It helps keep card registrations, tribe memberships, and ability display names consistent when multiple mods are installed together.
 
 ## Features
