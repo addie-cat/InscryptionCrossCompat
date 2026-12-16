@@ -23,7 +23,7 @@ InscryptionAPI is a required dependency and will be installed automatically by s
 The following mods provide optional content that Cross-Compat can recognize and modify:
 
 - **[Nevernamed's Bestiary](https://thunderstore.io/c/inscryption/p/Nevernamed/Nevernameds_Bestiary/)**
-	- Consolidates overlapping creature registrations with Legends From the Darkness and Some Felines, combining stats and abilities where appropriate.
+	- Consolidates overlapping creature registrations with Legends From the Darkness and Some Felines.
 		- 7 cards have potential consolidations
 	- Adds Bestiary cards to Bundle of Totems' Feline, Aquatic, and Undead tribes, as well as a few additions to Sigilarium's Crustacean tribe.
 		- Tribe adjustments are made for 10 Felines, 66 Undead, 3 Crustaceans, and 76 Aquatic cards. (Note that these include some cards unique to Act 2)
