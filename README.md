@@ -2,6 +2,7 @@
 
 Inscryption Cross-Compat provides compatibility fixes and content adjustments across several other Inscryption mods. 
 It helps keep card registrations, tribe memberships, and ability display names consistent when multiple mods are installed together.
+This mod is intended for play in KCM, but should work just fine though all acts.  Has not been tested with P03 in KCM or GrimoraMod, but shouldn't break anything.
 
 ## Features
 
