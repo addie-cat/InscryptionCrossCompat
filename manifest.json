@@ -1,0 +1,9 @@
+{
+    "name": "InscryptionCrossCompat",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/addie-cat/InscryptionCrossCompat",
+    "description": "Compatibility mod that resolves overlapping card additions and improves tribe compatibility across several Inscryption mods.",
+    "dependencies": [
+        "API_dev-API-2.24.1"
+    ]
+}

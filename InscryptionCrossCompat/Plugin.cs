@@ -8,10 +8,8 @@ using UnityEngine;
 
 namespace InscryptionCrossCompat
 {
-    [BepInPlugin(
-        ModIdentifiers.ModGuid,
-        "Inscryption Cross-Compat",
-        "1.0.0")]
+    [BepInPlugin(ModIdentifiers.ModGuid, "Inscryption Cross-Compat", "1.0.0")]
+    [BepInDependency("cyantist.inscryption.api", BepInDependency.DependencyFlags.HardDependency)]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
