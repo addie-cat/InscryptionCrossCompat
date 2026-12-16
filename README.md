@@ -27,7 +27,7 @@ The following mods provide optional content that Cross-Compat can recognize and 
 		- 7 cards have potential consolidations
 	- Adds Bestiary cards to Bundle of Totems' Feline, Aquatic, and Undead tribes, as well as a few additions to Sigilarium's Crustacean tribe.
 		- Tribe adjustments are made for 10 Felines, 66 Undead, 3 Crustaceans, and 76 Aquatic cards. (Note that these include some cards unique to Act 2)
-	- Renames certain cards to distinguish overlapping identities.
+	- Renames some cards to distinguish overlapping identities.
 		- 5 cards have potential name updates
 
 - **[Nevernamed's Sigilarium](https://thunderstore.io/c/inscryption/p/Nevernamed/Nevernameds_Sigilarium/)**
