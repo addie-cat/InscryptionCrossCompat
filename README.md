@@ -7,7 +7,7 @@ It helps keep card registrations, tribe memberships, and ability display names c
 
 - **Card consolidations:** Resolves known duplicate or overlapping card registrations. Cards with the same name or that represent the same creature are either differentiated from one another or consolidated into a single card, preserving as many of the unique features of each as possible.
 - **Tribe adjustments:** Updates tribe memberships to improve compatibility between modded cards and tribes.
-- **Ability display names:** Renames abilities that share names between mods in order to differentiate them.
+- **Sigil display names:** Renames sigils that share names between mods in order to differentiate them.
 - **Conditional compatibility:** All dependencies are optional - changes are only applied when the relevant mods and card registrations are available.
 
 ## Requirements
@@ -66,7 +66,7 @@ The following mods provide optional content that Cross-Compat can recognize and 
 	- Makes one small adjustment, removing the Crustacean tribe from Rock Mussel.
 
 - **[All The Sigils](https://thunderstore.io/c/inscryption/p/AllTheSigils/All_The_Sigils/)**
-	- Renames 2 abilities that have overlapping names with Nevernamed's Sigilarium (Giant -> Lunker and Burning -> Burning Spirit)
+	- Renames 2 sigils that have overlapping names with Nevernamed's Sigilarium (Giant -> Lunker and Burning -> Burning Spirit)
 
 ## Configuration
 
