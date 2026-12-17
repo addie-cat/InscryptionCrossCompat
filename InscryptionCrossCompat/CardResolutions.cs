@@ -39,20 +39,20 @@ namespace InscryptionCrossCompat
             return cards;
         }
 
-        private static void ConfigureAhuizotl(List<CardInfo> cards)
+        private static bool ConfigureAhuizotl(List<CardInfo> cards)
         {
             var canonical = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Ahuizotl", JsonLoaderGuid, LftdPrefix);
             var duplicate = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Ahuizotl", BestiaryGuid, BestiaryPrefix);
 
             // Both registrations must exist for consolidation.
             if (canonical == null || duplicate == null)
-                return;
+                return true;
 
             // Resolve Carnivore through the ability registry
             if (!TryFindAbility(duplicate, "Carnivore", out Ability carnivore))
             {
                 Plugin.Log.LogWarning("Skipping Ahuizotl consolidation: could not uniquely identify Bestiary's Carnivore ability.");
-                return;
+                return false;
             }
 
             // Add Carnivore if it isn't already present.
@@ -71,7 +71,11 @@ namespace InscryptionCrossCompat
             canonical.SetCost(bloodCost: 1, bonesCost: 4);
 
             // Retire the Bestiary registration.
-            cards.Remove(duplicate);
+            if (!cards.Remove(duplicate))
+            {
+                Plugin.Log.LogWarning("Ahuizotl consolidation succeeded, but the duplicate could not be removed.");
+                return false;
+            }
 
             Plugin.Log.LogInfo("Consolidated Ahuizotl: " +
                 $"canonical='{canonical.name}', " +
@@ -79,6 +83,7 @@ namespace InscryptionCrossCompat
                 $"Carnivore added={addedCarnivore}, " +
                 $"cost={previousBloodCost}/{previousBonesCost}" +
                 $"->{canonical.BloodCost}/{canonical.BonesCost}.");
+            return true;
         }
 
         private static bool ConfigureAntlion(List<CardInfo> cards)
@@ -253,7 +258,7 @@ namespace InscryptionCrossCompat
 
             if (!cards.Remove(duplicate))
             {
-                Plugin.Log.LogWarning("Cactus Cat configuration succeeded, but the Bestiary duplicate could not be removed.");
+                Plugin.Log.LogWarning("Cactus Cat consolidation succeeded, but the duplicate could not be removed.");
                 return false;
             }
 
@@ -300,7 +305,11 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            cards.Remove(duplicate);
+            if (!cards.Remove(duplicate))
+            {
+                Plugin.Log.LogWarning("Camazotz consolidation succeeded, but the duplicate could not be removed.");
+                return false;
+            }
 
             Plugin.Log.LogInfo($"Consolidated Camazotz: canonical='{canonical.name}', " +
                 $"removed='{duplicate.name}', " +
@@ -347,7 +356,11 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            cards.Remove(duplicate);
+            if (!cards.Remove(duplicate))
+            {
+                Plugin.Log.LogWarning("Cheetah consolidation succeeded, but the duplicate could not be removed.");
+                return false;
+            }
 
             Plugin.Log.LogInfo($"Consolidated Cheetah: canonical='{canonical.name}', " +
                 $"removed='{duplicate.name}', Agile added, " +
@@ -406,8 +419,11 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            cards.Remove(duplicate);
-
+            if (!cards.Remove(duplicate))
+            {
+                Plugin.Log.LogWarning("Goose consolidation succeeded, but the duplicate could not be removed.");
+                return false;
+            }
             Plugin.Log.LogInfo($"Consolidated Goose: canonical='{canonical.name}', " +
                 $"removed='{duplicate.name}', " +
                 "abilities=Fearsome+Wimpy+Annoying, " +
@@ -457,8 +473,11 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            cards.Remove(duplicate);
-
+            if (!cards.Remove(duplicate))
+            {
+                Plugin.Log.LogWarning("King Cobra consolidation succeeded, but the duplicate could not be removed.");
+                return false;
+            }
             Plugin.Log.LogInfo($"Consolidated King Cobra: canonical='{canonical.name}', " +
                 $"removed='{duplicate.name}', " +
                 "abilities=Commander+Toxin(Sickening), " +
@@ -473,12 +492,18 @@ namespace InscryptionCrossCompat
             var duplicate = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Lion", BestiaryGuid, BestiaryPrefix);
             var lionCub = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Lion_Cub", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
 
-            if (canonical == null || duplicate == null)
+            if (duplicate == null || (canonical == null && lionCub == null))
             {
                 return true;
             }
 
-            if (lionCub == null || lionCub.evolveParams?.evolution == null)
+            if (canonical == null || lionCub == null)
+            {
+                Plugin.Log.LogWarning("Incomplete Some Felines Lion/Lion Cub registration pair. Skipping Lion consolidation.");
+                return false;
+            }
+
+            if (lionCub.evolveParams?.evolution == null)
             {
                 Plugin.Log.LogWarning("Could not find Lion Cub's evolution configuration. Skipping Lion consolidation.");
                 return false;
@@ -522,11 +547,6 @@ namespace InscryptionCrossCompat
 
             lionCub.SetEvolve(canonical, evolutionTurns, evolutionMods);
 
-            Plugin.Log.LogInfo($"Consolidated Lion: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                $"Trophy Hunter added={addedTrophyHunter}, " +
-                "Pride retained, stats=4/5, cost=3 Blood + 2 Bones.");
-
             var evolvedLion = lionCub.evolveParams.evolution;
 
             bool canonicalConfigured =
@@ -564,6 +584,11 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogWarning("Lion configuration succeeded, but the Bestiary duplicate could not be removed.");
                 return false;
             }
+
+            Plugin.Log.LogInfo($"Consolidated Lion: canonical='{canonical.name}', " +
+                $"removed='{duplicate.name}', " +
+                $"Trophy Hunter added={addedTrophyHunter}, " +
+                "Pride retained, stats=4/5, cost=3 Blood + 2 Bones.");
 
             return true;
         }
@@ -850,11 +875,10 @@ namespace InscryptionCrossCompat
             var cucco = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Chicken", BestiaryGuid, BestiaryPrefix);
             var cuccoSwarm = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " ChickenSwarm", BestiaryGuid, BestiaryPrefix);
 
-            if (cucco == null || cuccoSwarm == null)
+            if (cucco == null && cuccoSwarm == null)
             {
                 return true;
             }
-
 
             if (cucco == null || cuccoSwarm == null)
             {
@@ -949,7 +973,7 @@ namespace InscryptionCrossCompat
             }
 
             // LFTD Fisher Cat (which is not a cat) vs Some Felines Fishing Cat (which is).
-            var someFelinesFishingCat = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_FishingCat", JsonLoaderGuid, LftdPrefix);
+            var someFelinesFishingCat = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_FishingCat", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
             var lftdFisher = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix);
             if(someFelinesFishingCat != null && lftdFisher != null)
             {
