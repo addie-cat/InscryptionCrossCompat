@@ -77,12 +77,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            Plugin.Log.LogInfo("Consolidated Ahuizotl: " +
-                $"canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                $"Carnivore added={addedCarnivore}, " +
-                $"cost={previousBloodCost}/{previousBonesCost}" +
-                $"->{canonical.BloodCost}/{canonical.BonesCost}.");
+            Plugin.Log.LogInfo("Successfully consolidated Ahuizotl");
             return true;
         }
 
@@ -189,17 +184,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            Plugin.Log.LogInfo("Consolidated Antlion lifecycle: " +
-                $"larva='{larva.name}', " +
-                $"adult='{adult.name}', " +
-                $"obsolete larva removed={obsoleteLarva != null}, " +
-                $"Fledgling added={addedFledgling}, " +
-                $"Airborne added={addedAirborne}, " +
-                $"renamed={renamed}, " +
-                $"Ice Cube target='{previousIceCubeTarget}'" +
-                $"->'{adult.iceCubeParams?.creatureWithin?.name ?? "<none>"}', " +
-                $"larva cost={previousBloodCost}/{previousBonesCost}" +
-                $"->{larva.BloodCost}/{larva.BonesCost}.");
+            Plugin.Log.LogInfo("Successfully consolidated Antlion");
 
             return true;
         }
@@ -262,10 +247,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            Plugin.Log.LogInfo($"Consolidated Cactus Cat: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                $"Surging Quills added={addedSurgingQuills}, " +
-                $"Sharp Quills removed={removedSharpQuills}, ");
+            Plugin.Log.LogInfo("Successfully consolidated Cactus Cat");
 
             return true;
         }
@@ -311,10 +293,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            Plugin.Log.LogInfo($"Consolidated Camazotz: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                "cost=2 Blood, stats=variable/2, " +
-                "statIcon=HalfSacrifices.");
+            Plugin.Log.LogInfo("Successfully consolidated Camazotz");
 
             return true;
         }
@@ -362,9 +341,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            Plugin.Log.LogInfo($"Consolidated Cheetah: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', Agile added, " +
-                "Ambush retained, stats=2/1, cost=2 Blood.");
+            Plugin.Log.LogInfo("Successfully consolidated Cheetah");
 
             return true;
         }
@@ -424,10 +401,7 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogWarning("Goose consolidation succeeded, but the duplicate could not be removed.");
                 return false;
             }
-            Plugin.Log.LogInfo($"Consolidated Goose: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                "abilities=Fearsome+Wimpy+Annoying, " +
-                "stats=2/1, cost=1 Blood.");
+            Plugin.Log.LogInfo("Successfully consolidated Goose");
 
             return true;
         }
@@ -478,10 +452,7 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogWarning("King Cobra consolidation succeeded, but the duplicate could not be removed.");
                 return false;
             }
-            Plugin.Log.LogInfo($"Consolidated King Cobra: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                "abilities=Commander+Toxin(Sickening), " +
-                "stats=3/4, cost=3 Blood.");
+            Plugin.Log.LogInfo("Successfully consolidated King King Cobra");
 
             return true;
         }
@@ -585,10 +556,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            Plugin.Log.LogInfo($"Consolidated Lion: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                $"Trophy Hunter added={addedTrophyHunter}, " +
-                "Pride retained, stats=4/5, cost=3 Blood + 2 Bones.");
+            Plugin.Log.LogInfo("Successfully consolidated Lion");
 
             return true;
         }
@@ -653,10 +621,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            Plugin.Log.LogInfo($"Consolidated Mongoose: canonical='{canonical.name}', " +
-                $"removed='{duplicate.name}', " +
-                $"Snakebite added={addedSnakebite}, " +
-                "Made of Stone retained, stats=1/3, cost=4 Bones.");
+            Plugin.Log.LogInfo("Successfully consolidated Mongoose");
 
             return true;
         }
