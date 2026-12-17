@@ -9,7 +9,7 @@ This mod is intended for play in KCM, but should work just fine though all acts.
 - **Card consolidations:** Resolves known duplicate or overlapping card registrations. Cards with the same name or that represent the same creature are either differentiated from one another or consolidated into a single card, preserving as many of the unique features of each as possible.
 - **Tribe adjustments:** Updates tribe memberships to improve compatibility between modded cards and tribes.
 - **Sigil display names:** Renames sigils that share names between mods in order to differentiate them.
-- **Conditional compatibility:** All dependencies are optional - changes are only applied when the relevant mods and card registrations are available.
+- **Conditional compatibility:** All supported mod integrations are optional - changes are only applied when the relevant mods and card registrations are available.
 
 ## Requirements
 

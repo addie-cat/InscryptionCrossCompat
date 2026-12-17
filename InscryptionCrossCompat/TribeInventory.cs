@@ -136,10 +136,12 @@ namespace InscryptionCrossCompat
         }
 
 
-        internal static void ApplyFelineTribeChanges(List<CardInfo> cards)
+        internal static bool ApplyFelineTribeChanges(List<CardInfo> cards)
         {
             if (cards == null)
-                return;
+            {
+                return false;
+            }
 
             var feline = TribeManager.NewTribes.FirstOrDefault(
                 t => t.guid == ModIdentifiers.BundleOfTotemsGuid &&
@@ -147,8 +149,7 @@ namespace InscryptionCrossCompat
 
             if (feline == null)
             {
-                Plugin.Log.LogWarning("Bundle of Totems Feline tribe unavailable. Skipping Feline additions.");
-                return;
+                return true;
             }
 
             string[] targetNames =
@@ -194,12 +195,15 @@ namespace InscryptionCrossCompat
 
 
             Plugin.Log.LogInfo($"Feline tribe pass: matched={matchedCards}, added={addedCards}, missing={missingCards}.");
+            return true;
         }
 
-        internal static void ApplyCrustaceanTribeChanges(List<CardInfo> cards)
+        internal static bool ApplyCrustaceanTribeChanges(List<CardInfo> cards)
         {
             if (cards == null)
-                return;
+            {
+                return false;
+            }
 
             var crustacean = TribeManager.NewTribes.FirstOrDefault(
                 t => t.guid == ModIdentifiers.SigilariumGuid &&
@@ -207,8 +211,7 @@ namespace InscryptionCrossCompat
 
             if (crustacean == null)
             {
-                Plugin.Log.LogWarning("Sigilarium Crustacean tribe unavailable. Skipping Crustacean additions.");
-                return;
+                return true;
             }
 
             string[] bestiaryTargets =
@@ -286,12 +289,15 @@ namespace InscryptionCrossCompat
                 "Crustacean");
 
             Plugin.Log.LogInfo($"Crustacean tribe pass: matched={matchedCards}, added={addedCards}, missing={missingCards}.");
+            return true;
         }
 
-        internal static void ApplyAquaticTribeChanges(List<CardInfo> cards)
+        internal static bool ApplyAquaticTribeChanges(List<CardInfo> cards)
         {
             if (cards == null)
-                return;
+            {
+                return false;
+            }
 
             var aquatic = TribeManager.NewTribes.FirstOrDefault(
                 t => t.guid == ModIdentifiers.BundleOfTotemsGuid &&
@@ -299,8 +305,7 @@ namespace InscryptionCrossCompat
 
             if (aquatic == null)
             {
-                Plugin.Log.LogWarning("Bundle of Totems Aquatic tribe unavailable. Skipping Aquatic additions.");
-                return;
+                return true;
             }
 
             string[] bestiaryTargets =
@@ -491,16 +496,15 @@ namespace InscryptionCrossCompat
                 ref addedCards,
                 ref missingCards);
 
-            Plugin.Log.LogInfo(
-                $"Aquatic tribe pass: matched={matchedCards}, added={addedCards}, missing={missingCards}.");
+            Plugin.Log.LogInfo($"Aquatic tribe pass: matched={matchedCards}, added={addedCards}, missing={missingCards}.");
+            return true;
         }
 
-        internal static void ApplyUndeadTribeChanges(List<CardInfo> cards)
+        internal static bool ApplyUndeadTribeChanges(List<CardInfo> cards)
         {
             if (cards == null)
             {
-                Plugin.Log.LogWarning("Undead tribe pass skipped: card list was null.");
-                return;
+                return false;
             }
 
             var undead = TribeManager.NewTribes.FirstOrDefault(
@@ -509,8 +513,7 @@ namespace InscryptionCrossCompat
 
             if (undead == null)
             {
-                Plugin.Log.LogWarning("Undead tribe pass skipped: Bundle of Totems Undead tribe was not found.");
-                return;
+                return true;
             }
 
             // Bestiary Act 1 registrations.
@@ -702,14 +705,14 @@ namespace InscryptionCrossCompat
                 ref missingCards);
 
             Plugin.Log.LogInfo($"Undead tribe pass: matched={matchedCards}, added={addedCards}, missing={missingCards}.");
+            return true;
         }
 
-        internal static void ApplySquirrelTribeChanges(List<CardInfo> cards)
+        internal static bool ApplySquirrelTribeChanges(List<CardInfo> cards)
         {
             if (cards == null)
             {
-                Plugin.Log.LogWarning("Squirrel tribe pass skipped: card list was null.");
-                return;
+                return false;
             }
 
             string[] treeSquirrelTargets =
@@ -735,20 +738,19 @@ namespace InscryptionCrossCompat
             Plugin.Log.LogInfo(
                 $"Squirrel tribe pass: matched={squirrelMatched}, added={squirrelAdded}, missing={squirrelMissing}.");
 
-            if (!IsBotRodentTribeToSquirrelsEnabled())
-            {
-                Plugin.Log.LogInfo("BOT Rodent membership skipped: BOT is absent or its Squirrel setting is disabled.");
-                return;
-            }
-
             var rodent = TribeManager.NewTribes.FirstOrDefault(
                 t => t.guid == ModIdentifiers.BundleOfTotemsGuid &&
-                     string.Equals(t.name, "rodent", StringComparison.OrdinalIgnoreCase));
+                string.Equals(t.name, "rodent", StringComparison.OrdinalIgnoreCase));
 
             if (rodent == null)
             {
-                Plugin.Log.LogWarning("BOT Rodent membership skipped: Bundle of Totems Rodent tribe was not found.");
-                return;
+                return true;
+            }
+
+            if (!IsBotRodentTribeToSquirrelsEnabled())
+            {
+                Plugin.Log.LogInfo("BOT Rodent membership skipped: BOT is absent or its Squirrel setting is disabled.");
+                return true;
             }
 
             int rodentMatched = 0;
@@ -766,8 +768,8 @@ namespace InscryptionCrossCompat
                 ref rodentAdded,
                 ref rodentMissing);
 
-            Plugin.Log.LogInfo(
-                $"Rodent tribe pass: matched={rodentMatched}, added={rodentAdded}, missing={rodentMissing}.");
+            Plugin.Log.LogInfo($"Rodent tribe pass: matched={rodentMatched}, added={rodentAdded}, missing={rodentMissing}.");
+            return true;
         }
 
         private static void ApplyTribeToTargets(
@@ -840,11 +842,15 @@ namespace InscryptionCrossCompat
                     candidate.GetModPrefix() == modPrefix)
                 .ToList();
 
-            if (matches.Count != 1)
+            if (matches.Count == 0)
             {
-                Plugin.Log.LogWarning(
-                    $"Could not uniquely identify '{internalName}' for {tribeName} removal " +
-                    $"(matches={matches.Count}). Skipping.");
+                return;
+            }
+
+            if (matches.Count > 1)
+            {
+                Plugin.Log.LogWarning($"Ambiguous card lookup for '{internalName}' during {tribeName} removal. " +
+                    $"Matches={matches.Count}. Skipping.");
                 return;
             }
 

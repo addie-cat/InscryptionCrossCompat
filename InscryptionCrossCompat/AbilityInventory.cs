@@ -280,6 +280,11 @@ namespace InscryptionCrossCompat
 
         internal static void ApplyDisplayNameOverrides()
         {
+            if (!ModDetector.IsLoaded(ModIdentifiers.ExtraVoidGuid))
+            {
+                return;
+            }
+
             RenameAbility(
                 ModIdentifiers.ExtraVoidGuid,
                 "Giant",

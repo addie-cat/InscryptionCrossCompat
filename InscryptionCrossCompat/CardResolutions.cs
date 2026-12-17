@@ -88,8 +88,7 @@ namespace InscryptionCrossCompat
 
             if (larva == null || adult == null)
             {
-                Plugin.Log.LogWarning("Could not uniquely identify both Antlion cards. Skipping consolidation.");
-                return false;
+                return true;
             }
 
             // Frozen Away must already be present on the adult.
@@ -206,7 +205,9 @@ namespace InscryptionCrossCompat
             var duplicate = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " CactusCat", BestiaryGuid, BestiaryPrefix);
 
             if (canonical == null || duplicate == null)
-                return false;
+            {
+                return true;
+            }
 
             // Resolve Surging Quills from the source card.
             if (!TryFindAbility(duplicate, "Surging Quills", out Ability surgingQuills))
@@ -266,18 +267,12 @@ namespace InscryptionCrossCompat
 
         private static bool ConfigureCamazotz(List<CardInfo> cards)
         {
-            var canonical = FindUniqueCard(
-                cards,
-                ModIdentifiers.BestiaryPrefix + " Camazotz",
-                ModIdentifiers.BestiaryGuid,
-                BestiaryPrefix);
-
+            var canonical = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Camazotz", ModIdentifiers.BestiaryGuid, BestiaryPrefix);
             var duplicate = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Camazotz", ModIdentifiers.JsonLoaderGuid, ModIdentifiers.LftdPrefix);
 
             if (canonical == null || duplicate == null)
             {
-                Plugin.Log.LogWarning("Could not uniquely identify both Camazotz cards. Skipping consolidation.");
-                return false;
+                return true;
             }
 
             // The variable stat supplies the card's entire attack.
@@ -322,8 +317,7 @@ namespace InscryptionCrossCompat
 
             if (canonical == null || duplicate == null)
             {
-                Plugin.Log.LogWarning("Could not uniquely identify both Cheetah cards. Skipping consolidation.");
-                return false;
+                return true;
             }
 
             if (!TryFindAbility(duplicate, "Agile", out var agile))
@@ -364,18 +358,12 @@ namespace InscryptionCrossCompat
 
         private static bool ConfigureGoose(List<CardInfo> cards)
         {
-            var canonical = FindUniqueCard(
-                cards,
-                ModIdentifiers.BestiaryPrefix + " Goose",
-                ModIdentifiers.BestiaryGuid,
-                BestiaryPrefix);
-
+            var canonical = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Goose", ModIdentifiers.BestiaryGuid, BestiaryPrefix);
             var duplicate = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Goose", ModIdentifiers.JsonLoaderGuid, ModIdentifiers.LftdPrefix);
 
             if (canonical == null || duplicate == null)
             {
-                Plugin.Log.LogWarning("Could not uniquely identify both Goose cards. Skipping consolidation.");
-                return false;
+                return true;
             }
 
             bool hasFearsome = TryFindAbility(duplicate, "Fearsome", out var fearsome);
@@ -430,18 +418,13 @@ namespace InscryptionCrossCompat
 
         private static bool ConfigureKingCobra(List<CardInfo> cards)
         {
-            var canonical = FindUniqueCard(
-                cards,
-                ModIdentifiers.BestiaryPrefix + " KingCobra",
-                ModIdentifiers.BestiaryGuid,
-                BestiaryPrefix);
+            var canonical = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " KingCobra", ModIdentifiers.BestiaryGuid, BestiaryPrefix);
 
             var duplicate = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_KingCobra", ModIdentifiers.JsonLoaderGuid, ModIdentifiers.LftdPrefix);
 
             if (canonical == null || duplicate == null)
             {
-                Plugin.Log.LogWarning("Could not uniquely identify both King Cobra cards. Skipping consolidation.");
-                return false;
+                return true;
             }
 
             if (!TryFindAbility(duplicate, "Toxin (Sickening)", out var toxin))
@@ -490,15 +473,14 @@ namespace InscryptionCrossCompat
             var duplicate = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Lion", BestiaryGuid, BestiaryPrefix);
             var lionCub = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Lion_Cub", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
 
+            if (canonical == null || duplicate == null)
+            {
+                return true;
+            }
+
             if (lionCub == null || lionCub.evolveParams?.evolution == null)
             {
                 Plugin.Log.LogWarning("Could not find Lion Cub's evolution configuration. Skipping Lion consolidation.");
-                return false;
-            }
-
-            if (canonical == null || duplicate == null)
-            {
-                Plugin.Log.LogWarning("Could not uniquely identify both Lion cards. Skipping consolidation.");
                 return false;
             }
 
@@ -594,8 +576,7 @@ namespace InscryptionCrossCompat
 
             if (canonical == null || duplicate == null)
             {                
-                Plugin.Log.LogWarning("Could not uniquely identify both Mongoose cards. Skipping consolidation.");
-                return false;
+                return true;
             }
 
             // Verify Made of Stone is retained on the canonical card.
@@ -658,13 +639,11 @@ namespace InscryptionCrossCompat
         private static bool ConfigureTiger(List<CardInfo> cards)
         {
             var canonical = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Tiger", JsonLoaderGuid, LftdPrefix);
-
             var duplicate = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Tiger", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
 
             if (canonical == null || duplicate == null)
             {
-                Plugin.Log.LogWarning("Could not find both Tiger registrations. Skipping Tiger consolidation.");
-                return false;
+                return true;
             }
 
             if (!TryFindAbility(canonical, "Bully", out var bully) ||
@@ -749,16 +728,15 @@ namespace InscryptionCrossCompat
         private static bool ConfigureCamelPair(List<CardInfo> cards)
         {
             var bactrianCamel = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Camel", BestiaryGuid, BestiaryPrefix);
-
             var dromedary = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Camel", JsonLoaderGuid, LftdPrefix);
 
             if (bactrianCamel == null || dromedary == null)
             {
-                Plugin.Log.LogWarning("Could not find both Camel registrations. Skipping Camel configuration.");
-                return false;
+                return true;
             }
 
-            // Preserve both original portraits before swapping either one.
+            // Swap portraits to make sure the names match the kind of camel displayed.
+            // (It was either this or swap the sigils, cost, and stats)
             var bactrianPortrait = bactrianCamel.portraitTex;
             var dromedaryPortrait = dromedary.portraitTex;
 
@@ -847,7 +825,7 @@ namespace InscryptionCrossCompat
             bool configured =
                 barghest.name == ModIdentifiers.LftdPrefix + "_Chupacabra" &&
                 barghest.DisplayedNameEnglish == "Barghest" &&
-                barghest.description == "A savage hound that knows no master, it devours friend and foe alike." &&
+                barghest.description == "A savage hound that knows no master; It devours friend and foe alike." &&
                 barghest.Attack == 1 &&
                 barghest.Health == 1 &&
                 barghest.BloodCost == 1 &&
@@ -874,12 +852,17 @@ namespace InscryptionCrossCompat
 
             if (cucco == null || cuccoSwarm == null)
             {
-                Plugin.Log.LogWarning("Could not find both Cucco registrations. Skipping Cucco configuration.");
+                return true;
+            }
+
+
+            if (cucco == null || cuccoSwarm == null)
+            {
+                Plugin.Log.LogWarning("Incomplete Bestiary Chicken transformation pair. Skipping Cucco configuration.");
                 return false;
             }
 
             var lftdChicken = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Chicken", JsonLoaderGuid, LftdPrefix);
-
             var apChicken = FindUniqueCard(cards, ModIdentifiers.ApPrefix + "_Chicken", ModIdentifiers.AtsModTag, ModIdentifiers.ApPrefix);
 
             string expectedCuccoName = cucco.DisplayedNameEnglish;
@@ -897,7 +880,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            // Rename the Bestiary Chicken family only when LFTD's Chicken is present.
+            // Rename the Bestiary Chicken family only when a conflicting Chicken exists.
             if (lftdChicken != null || apChicken != null)
             {
                 bool renamedCucco = TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Chicken", BestiaryGuid, BestiaryPrefix, "Cucco");
@@ -958,18 +941,26 @@ namespace InscryptionCrossCompat
         {
             bool configured = true;
 
-            // Display-name-only changes.
-            configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Automaton", JsonLoaderGuid, LftdPrefix, "Rusted Construct");
-
-            // Differentiates Fisher Cat (which is not a cat) and Fishing Cat (which is).
-            if (ModDetector.IsCardLoaded(ModIdentifiers.SomeFelinesPrefix + "_FishingCat"))
+            // LFTD Automaton vs vanilla Act 3 Automaton, which some mods may introduce to KCM
+            var lftdAutomaton = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Automaton", JsonLoaderGuid, LftdPrefix);
+            if (lftdAutomaton != null)
             {
-                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix, "Fisher");
-
-                configured &= TryUpdateDescription(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix, "Fisher",
-                    "The relentless fisher, undeterred by the prickliest of foes.");
+                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Automaton", JsonLoaderGuid, LftdPrefix, "Rusted Construct");
             }
 
+            // LFTD Fisher Cat (which is not a cat) vs Some Felines Fishing Cat (which is).
+            var someFelinesFishingCat = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_FishingCat", JsonLoaderGuid, LftdPrefix);
+            var lftdFisher = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix);
+            if(someFelinesFishingCat != null && lftdFisher != null)
+            {
+                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix, "Fisher");
+                configured &= TryUpdateDescription(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix, "Fisher",
+                    "The relentless fisher, undeterred by the prickliest of foes.");
+
+            }
+
+            // LFTD Chicken vs Bestiary Chichen/Chicken Swarm vs AP Chicken
+            // Note that only the LFTD Chicken is renamed here - the other two need some slightly more complex treatment in their own method
             var lftdChicken = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Chicken", JsonLoaderGuid, LftdPrefix);
             var bestiaryChicken = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Chicken", BestiaryGuid, BestiaryPrefix);
             var apChicken = FindUniqueCard(cards, ModIdentifiers.ApPrefix + "_Chicken", ModIdentifiers.AtsModTag, ModIdentifiers.ApPrefix);
@@ -979,6 +970,8 @@ namespace InscryptionCrossCompat
                 configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Chicken", JsonLoaderGuid, LftdPrefix, "Rooster");
             }
 
+            // If other similar-looking crabs are present, rename the ones just named "Crab" to something more specific 
+            // so that they don't feel odd together
             var lftdCrab = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Crab", JsonLoaderGuid, LftdPrefix);
             var bestiaryCrab = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Crab", BestiaryGuid, BestiaryPrefix);
             var fiddlerCrab = FindUniqueCard(cards, ModIdentifiers.ReScrybedPrefix + "_FiddlerCrab", ModIdentifiers.JsonLoaderGuid, ModIdentifiers.ReScrybedPrefix);
@@ -1004,10 +997,10 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogInfo("No competing Crab registration found; retaining original display names.");
             }
 
+            // LFTD Leopard vs Some Felines Leopard
             var lftdLeopard = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Leopard", JsonLoaderGuid, LftdPrefix);
             var someFelinesLeopard = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Leopard", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
 
-            // Only distinguish LFTD's Leopard when Some Felines' Leopard is also loaded.
             if (lftdLeopard != null && someFelinesLeopard != null)
             {
                 configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Leopard", JsonLoaderGuid, LftdPrefix, "Panther");
@@ -1020,11 +1013,10 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogInfo("No competing Some Felines Leopard found; retaining LFTD Leopard display name and description.");
             }
 
+            // LFTD Lynx vs Some Felins Lynx
             var lftdLynx = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Lynx", JsonLoaderGuid, LftdPrefix);
-
             var someFelinesLynx = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Lynx", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
 
-            // Only distinguish LFTD's Lynx when Some Felines' Lynx is also loaded.
             if (lftdLynx != null && someFelinesLynx != null)
             {
                 configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Lynx", JsonLoaderGuid, LftdPrefix, "Catamount");
@@ -1036,10 +1028,10 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogInfo("No competing Some Felines Lynx found; retaining LFTD Lynx display name and description.");
             }
 
+            // Bestiary Skinwalker (which is the traditional shapeshifting shaman) vs LFTD Skinwalker (which is literally walking skins)
             var bestiarySkinwalker = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Skinwalker", BestiaryGuid, BestiaryPrefix);
             var lftdSkinwalker = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Skinwalker", JsonLoaderGuid, LftdPrefix);
 
-            // Only distinguish Bestiary's Skinwalker when LFTD's is also loaded.
             if (bestiarySkinwalker != null && lftdSkinwalker != null)
             {
                 configured &= TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Skinwalker", BestiaryGuid, BestiaryPrefix, "Patchwork");
@@ -1051,11 +1043,11 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogInfo("No competing LFTD Skinwalker found; retaining Bestiary Skinwalker display name and description.");
             }
 
+            // LFTD Lion vs Bestiary Lion vs Some Felines Lion.  Only LFTD is renamed here - the other two are consolidated.
             var lftdLion = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Lion", JsonLoaderGuid, LftdPrefix);
             var bestiaryLion = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Lion", BestiaryGuid, BestiaryPrefix);
             var someFelinesLion = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Lion", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
 
-            // Only rename LFTD's Lion if another Lion registration remains.
             if (lftdLion != null && (bestiaryLion != null || someFelinesLion != null))
             {
                 configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Lion", JsonLoaderGuid, LftdPrefix, "Pridelord");
