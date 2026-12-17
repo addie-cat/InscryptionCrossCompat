@@ -30,5 +30,13 @@
         // Side Deck Selector
         internal const string SideDeckSelectorGuid = "zorro.inscryption.infiniscryption.sidedecks";
         internal const string SideDeckSelectorPrefix = "ZSDD";
+
+        // All The Sigils
+        internal const string AtsModTag = "ATS";
+        internal const string ApPrefix = "AP";
+
+        // Region Expansions
+        internal const string RegionExpansionsGuid = "extraVoid.inscryption.RegionExpansions";
+        internal const string RegionExpansionsPrefix = "re";
     }
 }

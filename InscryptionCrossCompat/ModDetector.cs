@@ -1,6 +1,8 @@
 ﻿using BepInEx;
 using BepInEx.Bootstrap;
 using DiskCardGame;
+using InscryptionAPI.Card;
+using System.Linq;
 
 namespace InscryptionCrossCompat
 {
@@ -13,7 +15,7 @@ namespace InscryptionCrossCompat
 
         internal static bool IsCardLoaded(string cardName)
         {
-            return CardLoader.GetCardByName(cardName) != null;
+            return CardManager.AllCardsCopy.Any(card => card != null && card.name == cardName);
         }
     }
 }

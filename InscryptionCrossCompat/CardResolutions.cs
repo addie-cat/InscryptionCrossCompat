@@ -36,8 +36,6 @@ namespace InscryptionCrossCompat
             ConfigureCuccoPair(cards);
             ConfigureSimpleNameUpdates(cards);
 
-            // Tribe changes
-
             return cards;
         }
 
@@ -824,11 +822,17 @@ namespace InscryptionCrossCompat
         private static bool ConfigureBarghest(List<CardInfo> cards)
         {
             var barghest = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Chupacabra", JsonLoaderGuid, LftdPrefix);
+            var bestiaryChupacabra = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Chupacabra", BestiaryGuid, BestiaryPrefix);
 
-            if (barghest == null)
+            // Only distinguish the LFTD card when Bestiary's Chupacabra is also loaded.
+            if (barghest == null || bestiaryChupacabra == null)
             {
-                Plugin.Log.LogWarning("Could not find LFTD_Chupacabra. Skipping Barghest configuration.");
-                return false;
+                if (barghest != null)
+                {
+                    Plugin.Log.LogInfo("No competing Bestiary Chupacabra found; retaining LFTD Chupacabra display name and description.");
+                }
+
+                return true;
             }
 
             if (!TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Chupacabra", JsonLoaderGuid, LftdPrefix, "Barghest"))
@@ -836,7 +840,7 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            barghest.description = "A savage hound that knows no master, it devours friend and foe alike.";
+            barghest.description = "A savage hound that knows no master; It devours friend and foe alike.";
 
             bool hasWildHunger = TryFindAbility(barghest, "Wild hunger", out var wildHunger) && barghest.HasAbility(wildHunger);
 
@@ -866,7 +870,6 @@ namespace InscryptionCrossCompat
         private static bool ConfigureCuccoPair(List<CardInfo> cards)
         {
             var cucco = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Chicken", BestiaryGuid, BestiaryPrefix);
-
             var cuccoSwarm = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " ChickenSwarm", BestiaryGuid, BestiaryPrefix);
 
             if (cucco == null || cuccoSwarm == null)
@@ -874,6 +877,13 @@ namespace InscryptionCrossCompat
                 Plugin.Log.LogWarning("Could not find both Cucco registrations. Skipping Cucco configuration.");
                 return false;
             }
+
+            var lftdChicken = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Chicken", JsonLoaderGuid, LftdPrefix);
+
+            var apChicken = FindUniqueCard(cards, ModIdentifiers.ApPrefix + "_Chicken", ModIdentifiers.AtsModTag, ModIdentifiers.ApPrefix);
+
+            string expectedCuccoName = cucco.DisplayedNameEnglish;
+            string expectedCuccoSwarmName = cuccoSwarm.DisplayedNameEnglish;
 
             // Verify the original transformation abilities.
             if (!TryFindAbility(cucco, "Twister", out var twister) ||
@@ -887,18 +897,23 @@ namespace InscryptionCrossCompat
                 return false;
             }
 
-            // Rename both registrations without changing their internal names.
-            bool renamedCucco = TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Chicken", BestiaryGuid, BestiaryPrefix, "Cucco");
+            // Rename the Bestiary Chicken family only when LFTD's Chicken is present.
+            if (lftdChicken != null || apChicken != null)
+            {
+                bool renamedCucco = TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Chicken", BestiaryGuid, BestiaryPrefix, "Cucco");
 
-            bool renamedCuccoSwarm = TryRenameCard(
-                cards,
-                ModIdentifiers.BestiaryPrefix + " ChickenSwarm",
-                BestiaryGuid,
-                BestiaryPrefix,
-                "Cucco Swarm");
+                bool renamedCuccoSwarm = TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " ChickenSwarm", BestiaryGuid, BestiaryPrefix, "Cucco Swarm");
 
-            if (!renamedCucco || !renamedCuccoSwarm)
-                return false;
+                if (!renamedCucco || !renamedCuccoSwarm)
+                    return false;
+
+                expectedCuccoName = "Cucco";
+                expectedCuccoSwarmName = "Cucco Swarm";
+            }
+            else
+            {
+                Plugin.Log.LogInfo("No competing Chicken registration found; retaining Bestiary Chicken display names.");
+            }
 
             // Explicitly configure both directions of the transformation cycle.
             // If we dont do this, the transformed card can have outdate info
@@ -908,7 +923,7 @@ namespace InscryptionCrossCompat
 
             bool configured =
                 cucco.name == ModIdentifiers.BestiaryPrefix + " Chicken" &&
-                cucco.DisplayedNameEnglish == "Cucco" &&
+                cucco.DisplayedNameEnglish == expectedCuccoName &&
                 cucco.Attack == 1 &&
                 cucco.Health == 4 &&
                 cucco.BloodCost == 2 &&
@@ -917,7 +932,7 @@ namespace InscryptionCrossCompat
                 cucco.HasAbility(twister) &&
 
                 cuccoSwarm.name == ModIdentifiers.BestiaryPrefix + " ChickenSwarm" &&
-                cuccoSwarm.DisplayedNameEnglish == "Cucco Swarm" &&
+                cuccoSwarm.DisplayedNameEnglish == expectedCuccoSwarmName &&
                 cuccoSwarm.Attack == 1 &&
                 cuccoSwarm.Health == 4 &&
                 cuccoSwarm.BloodCost == 2 &&
@@ -944,50 +959,111 @@ namespace InscryptionCrossCompat
             bool configured = true;
 
             // Display-name-only changes.
-            configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Lion", JsonLoaderGuid, LftdPrefix, "Pridelord");
             configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Automaton", JsonLoaderGuid, LftdPrefix, "Rusted Construct");
-            configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Crab", JsonLoaderGuid, LftdPrefix, "Shore Crab");
-            configured &= TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Crab", BestiaryGuid, BestiaryPrefix, "Rock Crab");
-            configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Leopard", JsonLoaderGuid, LftdPrefix, "Panther");
-            configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Lynx", JsonLoaderGuid, LftdPrefix, "Catamount");
-            configured &= TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Skinwalker", BestiaryGuid, BestiaryPrefix, "Patchwork");
-            configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix, "Fisher");
 
-            // Description updates where the old wording references
-            // the previous display identity.
-            configured &= TryUpdateDescription(
-                cards,
-                ModIdentifiers.LftdPrefix + "_Leopard",
-                JsonLoaderGuid,
-                LftdPrefix,
-                "Panther",
-                "The ferocious panther. Born with an insatiable hunger.");
+            // Differentiates Fisher Cat (which is not a cat) and Fishing Cat (which is).
+            if (ModDetector.IsCardLoaded(ModIdentifiers.SomeFelinesPrefix + "_FishingCat"))
+            {
+                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix, "Fisher");
 
-            configured &= TryUpdateDescription(
-                cards,
-                ModIdentifiers.LftdPrefix + "_Lynx",
-                JsonLoaderGuid,
-                LftdPrefix,
-                "Catamount",
-                "The solitary catamount attacks with its sharp claws and teeth.");
+                configured &= TryUpdateDescription(cards, ModIdentifiers.LftdPrefix + "_FisherCat", JsonLoaderGuid, LftdPrefix, "Fisher",
+                    "The relentless fisher, undeterred by the prickliest of foes.");
+            }
 
-            configured &= TryUpdateDescription(
-                cards,
-                ModIdentifiers.BestiaryPrefix + " Skinwalker",
-                BestiaryGuid,
-                BestiaryPrefix,
-                "Patchwork",
-                "It bears many faces, hanging limply off its bones.");
+            var lftdChicken = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Chicken", JsonLoaderGuid, LftdPrefix);
+            var bestiaryChicken = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Chicken", BestiaryGuid, BestiaryPrefix);
+            var apChicken = FindUniqueCard(cards, ModIdentifiers.ApPrefix + "_Chicken", ModIdentifiers.AtsModTag, ModIdentifiers.ApPrefix);
 
-            configured &= TryUpdateDescription(
-                cards,
-                ModIdentifiers.LftdPrefix + "_FisherCat",
-                JsonLoaderGuid,
-                LftdPrefix,
-                "Fisher",
-                "The relentless fisher, undeterred by the prickliest of foes.");
+            if (lftdChicken != null && (bestiaryChicken != null || apChicken != null))
+            {
+                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Chicken", JsonLoaderGuid, LftdPrefix, "Rooster");
+            }
 
-            configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Chicken", JsonLoaderGuid, LftdPrefix, "Rooster");
+            var lftdCrab = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Crab", JsonLoaderGuid, LftdPrefix);
+            var bestiaryCrab = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Crab", BestiaryGuid, BestiaryPrefix);
+            var fiddlerCrab = FindUniqueCard(cards, ModIdentifiers.ReScrybedPrefix + "_FiddlerCrab", ModIdentifiers.JsonLoaderGuid, ModIdentifiers.ReScrybedPrefix);
+            var jonahCrab = FindUniqueCard(cards, "re_Jonah_Crab", ModIdentifiers.RegionExpansionsGuid, ModIdentifiers.RegionExpansionsPrefix);
+
+            bool hasAdditionalCrabVariant = fiddlerCrab != null || jonahCrab != null;
+            bool shouldDisambiguateCrabs = (lftdCrab != null && bestiaryCrab != null) || ((lftdCrab != null || bestiaryCrab != null) && hasAdditionalCrabVariant);
+
+            if (shouldDisambiguateCrabs)
+            {
+                if (lftdCrab != null)
+                {
+                    configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Crab", JsonLoaderGuid, LftdPrefix, "Shore Crab");
+                }
+
+                if (bestiaryCrab != null)
+                {
+                    configured &= TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Crab", BestiaryGuid, BestiaryPrefix, "Rock Crab");
+                }
+            }
+            else if (lftdCrab != null || bestiaryCrab != null)
+            {
+                Plugin.Log.LogInfo("No competing Crab registration found; retaining original display names.");
+            }
+
+            var lftdLeopard = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Leopard", JsonLoaderGuid, LftdPrefix);
+            var someFelinesLeopard = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Leopard", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
+
+            // Only distinguish LFTD's Leopard when Some Felines' Leopard is also loaded.
+            if (lftdLeopard != null && someFelinesLeopard != null)
+            {
+                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Leopard", JsonLoaderGuid, LftdPrefix, "Panther");
+
+                configured &= TryUpdateDescription(cards, ModIdentifiers.LftdPrefix + "_Leopard", JsonLoaderGuid, LftdPrefix, "Panther", 
+                    "The ferocious panther. Born with an insatiable hunger.");
+            }
+            else if (lftdLeopard != null)
+            {
+                Plugin.Log.LogInfo("No competing Some Felines Leopard found; retaining LFTD Leopard display name and description.");
+            }
+
+            var lftdLynx = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Lynx", JsonLoaderGuid, LftdPrefix);
+
+            var someFelinesLynx = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Lynx", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
+
+            // Only distinguish LFTD's Lynx when Some Felines' Lynx is also loaded.
+            if (lftdLynx != null && someFelinesLynx != null)
+            {
+                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Lynx", JsonLoaderGuid, LftdPrefix, "Catamount");
+                configured &= TryUpdateDescription(cards, ModIdentifiers.LftdPrefix + "_Lynx", JsonLoaderGuid, LftdPrefix, "Catamount",
+                    "The solitary catamount. Attacks with its sharp claws and teeth.");
+            }
+            else if (lftdLynx != null)
+            {
+                Plugin.Log.LogInfo("No competing Some Felines Lynx found; retaining LFTD Lynx display name and description.");
+            }
+
+            var bestiarySkinwalker = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Skinwalker", BestiaryGuid, BestiaryPrefix);
+            var lftdSkinwalker = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Skinwalker", JsonLoaderGuid, LftdPrefix);
+
+            // Only distinguish Bestiary's Skinwalker when LFTD's is also loaded.
+            if (bestiarySkinwalker != null && lftdSkinwalker != null)
+            {
+                configured &= TryRenameCard(cards, ModIdentifiers.BestiaryPrefix + " Skinwalker", BestiaryGuid, BestiaryPrefix, "Patchwork");
+                configured &= TryUpdateDescription(cards, ModIdentifiers.BestiaryPrefix + " Skinwalker", BestiaryGuid, BestiaryPrefix, "Patchwork",
+                    "It bears many faces, hanging limply off its bones.");
+            }
+            else if (bestiarySkinwalker != null)
+            {
+                Plugin.Log.LogInfo("No competing LFTD Skinwalker found; retaining Bestiary Skinwalker display name and description.");
+            }
+
+            var lftdLion = FindUniqueCard(cards, ModIdentifiers.LftdPrefix + "_Lion", JsonLoaderGuid, LftdPrefix);
+            var bestiaryLion = FindUniqueCard(cards, ModIdentifiers.BestiaryPrefix + " Lion", BestiaryGuid, BestiaryPrefix);
+            var someFelinesLion = FindUniqueCard(cards, ModIdentifiers.SomeFelinesPrefix + "_Lion", JsonLoaderGuid, ModIdentifiers.SomeFelinesPrefix);
+
+            // Only rename LFTD's Lion if another Lion registration remains.
+            if (lftdLion != null && (bestiaryLion != null || someFelinesLion != null))
+            {
+                configured &= TryRenameCard(cards, ModIdentifiers.LftdPrefix + "_Lion", JsonLoaderGuid, LftdPrefix, "Pridelord");
+            }
+            else if (lftdLion != null)
+            {
+                Plugin.Log.LogInfo("No competing Lion registration found; retaining LFTD Lion display name.");
+            }
 
             if (configured)
             {

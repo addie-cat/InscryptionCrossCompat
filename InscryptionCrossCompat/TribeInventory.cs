@@ -180,6 +180,19 @@ namespace InscryptionCrossCompat
                 ref addedCards,
                 ref missingCards);
 
+            // If Some Feline's Fishing Cat exists, remove Feline from LFTD's Fisher Cat (which is not a cat will have be renamed to Fisher)
+            if (ModDetector.IsCardLoaded(ModIdentifiers.SomeFelinesPrefix + "_FishingCat"))
+            {
+                RemoveTribeFromTarget(
+                    cards,
+                    ModIdentifiers.LftdPrefix + "_FisherCat",
+                    ModIdentifiers.JsonLoaderGuid,
+                    ModIdentifiers.LftdPrefix,
+                    feline.tribe,
+                    "Feline");
+            }
+
+
             Plugin.Log.LogInfo($"Feline tribe pass: matched={matchedCards}, added={addedCards}, missing={missingCards}.");
         }
 
