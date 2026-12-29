@@ -3,7 +3,7 @@
     internal static class ModIdentifiers
     {
         // This Mod
-        internal const string ModGuid = "addie.inscryption.crosscompat";
+        internal const string ModGuid = "addiecat.inscryption.crosscompat";
 
         // Nevernamed's Bestiary
         internal const string BestiaryGuid = "nevernamedscustominscryptioncards";
