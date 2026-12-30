@@ -156,12 +156,14 @@ namespace InscryptionCrossCompat
             {
                 ModIdentifiers.BestiaryPrefix + " BeastOfExmoor",
                 ModIdentifiers.BestiaryPrefix + " Bobcat",
+                ModIdentifiers.BestiaryPrefix + " CactusCat",
                 ModIdentifiers.BestiaryPrefix + " Caracal",
                 ModIdentifiers.BestiaryPrefix + " Copycat",
                 ModIdentifiers.BestiaryPrefix + " CowardlyLion",
                 ModIdentifiers.BestiaryPrefix + " CurlyLeggedCat",
                 ModIdentifiers.BestiaryPrefix + " FishingCat",
-                ModIdentifiers.BestiaryPrefix + " FishingCatSubmerged",
+                ModIdentifiers.BestiaryPrefix + " FishingCatSubmerged",                
+                ModIdentifiers.BestiaryPrefix + " Lion",
                 ModIdentifiers.BestiaryPrefix + " Sphinx",
                 ModIdentifiers.BestiaryPrefix + " SphinxCub"
             };
@@ -310,6 +312,7 @@ namespace InscryptionCrossCompat
 
             string[] bestiaryTargets =
             {
+                ModIdentifiers.BestiaryPrefix + " Ahuizotl",
                 ModIdentifiers.BestiaryPrefix + " AlligatorGar",
                 ModIdentifiers.BestiaryPrefix + " Anemone",
                 ModIdentifiers.BestiaryPrefix + " AngelShark",

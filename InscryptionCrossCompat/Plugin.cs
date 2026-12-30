@@ -5,6 +5,7 @@ using System.Collections;
 using System.IO;
 using System.Reflection;
 using UnityEngine;
+using HarmonyLib;
 
 namespace InscryptionCrossCompat
 {
@@ -13,12 +14,16 @@ namespace InscryptionCrossCompat
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
+        private Harmony harmony;
 
         private const string HalfSacrificesIconResource = "InscryptionCrossCompat.Resources.half_sacrifices_icon.png";
 
         private void Awake()
         {
             Log = Logger;
+
+            harmony = new Harmony("addie.inscryption.crosscompat");
+            harmony.PatchAll(typeof(Plugin).Assembly);
 
             Log.LogInfo("Inscryption Cross-Compat loaded!");
         }
@@ -27,9 +32,16 @@ namespace InscryptionCrossCompat
         {
             HalfSacrificesStat.Register(LoadEmbeddedTexture(HalfSacrificesIconResource));
 
+            AllTheSigilsCompat.Install(harmony);
+
             StartCoroutine(InstallCardListModifierAfterStartup());
             StartCoroutine(ApplyNameOverridesAfterStartup());
-        }        
+        }
+
+        private void OnDestroy()
+        {
+            harmony?.UnpatchSelf();
+        }
 
         private static Texture2D LoadEmbeddedTexture(string resourceName)
         {

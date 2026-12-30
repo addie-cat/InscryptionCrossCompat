@@ -29,6 +29,7 @@ namespace InscryptionCrossCompat
             ConfigureLion(cards);
             ConfigureMongoose(cards);
             ConfigureTiger(cards);
+            ConfigureFox(cards);
 
             // Name and description changes
             ConfigureCamelPair(cards);
@@ -622,7 +623,6 @@ namespace InscryptionCrossCompat
             }
 
             Plugin.Log.LogInfo("Successfully consolidated Mongoose");
-
             return true;
         }
 
@@ -685,6 +685,81 @@ namespace InscryptionCrossCompat
             }
 
             Plugin.Log.LogInfo("Successfully consolidated Tiger");
+
+            return true;
+        }
+
+        private static bool ConfigureFox(List<CardInfo> cards)
+        {
+            var canonical = FindUniqueCard(
+                cards,
+                ModIdentifiers.SigilariumPrefix + " Fox",
+                ModIdentifiers.SigilariumGuid,
+                ModIdentifiers.SigilariumPrefix);
+
+            var duplicate = FindUniqueCard(
+                cards,
+                ModIdentifiers.LftdPrefix + "_Fox",
+                JsonLoaderGuid,
+                LftdPrefix);
+
+            if (canonical == null || duplicate == null)
+                return false;
+
+            // Resolve Thief from LFTD's Fox.
+            if (!TryFindAbility(duplicate, "Thief", out var thief))
+            {
+                Plugin.Log.LogWarning("Could not identify Thief on LFTD Fox. Skipping Fox consolidation.");
+                return false;
+            }
+
+            // Transfer Thief to Bestiary fox.
+            bool addedThief = false;
+
+            if (!canonical.HasAbility(thief))
+            {
+                canonical.AddAbilities(thief);
+                addedThief = true;
+            }
+
+            // Preserve LFTD Fox's acquisition categories.
+            // (Otherwise the canonical card is still only available from the stump -> kit -> evolve route)
+            bool hadChoiceNode = duplicate.metaCategories.Contains(CardMetaCategory.ChoiceNode);
+            bool hadTraderOffer = duplicate.metaCategories.Contains(CardMetaCategory.TraderOffer);
+
+            if (hadChoiceNode)
+            {
+                canonical.AddMetaCategories(CardMetaCategory.ChoiceNode);
+            }
+
+            if (hadTraderOffer)
+            {
+                canonical.AddMetaCategories(CardMetaCategory.TraderOffer);
+            }
+
+            bool configured =
+                canonical.HasAbility(thief) &&
+                (!hadChoiceNode || canonical.metaCategories.Contains(CardMetaCategory.ChoiceNode)) &&
+                (!hadTraderOffer || canonical.metaCategories.Contains(CardMetaCategory.TraderOffer));
+
+            if (!configured)
+            {
+                Plugin.Log.LogWarning("Fox consolidation failed verification. Keeping LFTD Fox.");
+                return false;
+            }
+
+            if (!cards.Remove(duplicate))
+            {
+                Plugin.Log.LogWarning("Fox configuration succeeded, but LFTD Fox could not be retired.");
+                return false;
+            }
+
+            Plugin.Log.LogInfo(
+                $"Consolidated Fox: canonical='{canonical.name}', " +
+                $"removed='{duplicate.name}', " +
+                $"Thief added={addedThief}, " +
+                $"ChoiceNode preserved={hadChoiceNode}, " +
+                $"TraderOffer preserved={hadTraderOffer}.");
 
             return true;
         }
